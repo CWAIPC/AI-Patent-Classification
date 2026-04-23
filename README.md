@@ -16,19 +16,19 @@ This is a **patent-level dataset**. Each observation is a unique patent, identif
 
 ## AI Patent Typology
 
-Patents are classified into seven functional types, grouped into two broad cognitive categories:
+Patents are classified into seven functional types:
 
-| Category | Type | Description |
-|---|---|---|
-| **Augmenting** (high-level cognition) | Language | Natural language processing, speech recognition, text generation |
-| | Decision-Making | Reasoning, planning, optimization, autonomous decision systems |
-| | Engagement | Human–computer interaction, personalization, recommendation |
-| | Learning | Machine learning, model training, adaptive systems |
-| | Creativity | Generative AI, design, synthesis of novel content |
-| **Displacing** (low-level cognition) | Perception | Computer vision, image/audio recognition, sensing |
-| | Motor Control | Robotics, physical automation, motion planning |
+| Type | Description |
+|---|---|
+| Language | Natural language processing, speech recognition, text generation |
+| Decision-Making | Reasoning, planning, optimization, autonomous decision systems |
+| Engagement | Human–computer interaction, personalization, recommendation |
+| Learning | Machine learning, model training, adaptive systems |
+| Creativity | Generative AI, design, synthesis of novel content |
+| Perception | Computer vision, image/audio recognition, sensing |
+| Motor Control | Robotics, physical automation, motion planning |
 
-Augmenting AI innovations are associated with increased demand for labor; displacing AI innovations are associated with workforce reduction. See Section 2 of the paper for the full theoretical framework and Section 3.2 for the LLM-based classification methodology.
+The first five types (Language, Decision-Making, Engagement, Learning, Creativity) relate to high-level cognition and are associated with labor augmentation. The remaining two (Perception, Motor Control) relate to low-level cognition and are associated with labor displacement. See Section 2 of the paper for the full theoretical framework and Section 3.2 for the LLM-based classification methodology.
 
 ---
 
@@ -54,6 +54,12 @@ Augmenting AI innovations are associated with increased demand for labor; displa
 
 ---
 
+## License
+
+This dataset is made available under the [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/) license. You are free to share and adapt the data for any purpose, provided appropriate credit is given.
+
+---
+
 ## How to Cite
 
 If you use this dataset, please cite:
@@ -62,7 +68,7 @@ If you use this dataset, please cite:
 @unpublished{ChenWang2026,
   author  = {Chen, Mark A. and Wang, Joanna},
   title   = {Displacement Versus Augmentation: The Effects of {AI} on Employment Dynamics and Firm Value},
-  note    = {Working paper. Available at SSRN: https://ssrn.com/abstract=5246388}
+  note    = {Working paper. Available at SSRN: https://ssrn.com/abstract=5246388},
   year    = {2026},
 }
 ```
@@ -73,5 +79,5 @@ If you use this dataset, please cite:
 
 For questions about the data, please contact:
 
-- Mark A. Chen — Georgia Institute of Technology
-- Joanna Wang — Peking University HSBC Business School
+- Mark A. Chen — Georgia State University (machen@gsu.edu)
+- Joanna Wang — Peking University HSBC Business School (joannawang@phbs.pku.edu.cn)
