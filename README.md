@@ -2,7 +2,7 @@
 
 This repository provides the AI patent classification dataset for:
 
-> Chen, M.A. and Wang, J. (2026). *Displacement or Augmentation? The Effects of AI Innovation on Workforce Dynamics and Firm Value*. Working paper.
+> Chen, M.A. and Wang, J. (2026). *Displacement Versus Augmentation: The Effects of AI on Employment Dynamics and Firm Value*. Working paper. Available at SSRN: https://ssrn.com/abstract=5246388
 
 ---
 
@@ -64,9 +64,9 @@ If you use this dataset, please cite:
 ```bibtex
 @unpublished{ChenWang2026,
   author  = {Chen, Mark A. and Wang, Joanna},
-  title   = {Displacement or Augmentation? The Effects of {AI} Innovation on Workforce Dynamics and Firm Value},
+  title   = {Displacement Versus Augmentation: The Effects of {AI} on Employment Dynamics and Firm Value},
+  note    = {Working paper. Available at SSRN: https://ssrn.com/abstract=5246388}
   year    = {2026},
-  note    = {Working paper}
 }
 ```
 
