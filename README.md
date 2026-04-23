@@ -8,9 +8,9 @@ This repository provides the AI patent classification dataset for:
 
 ## Dataset Description
 
-We apply large language models (LLMs) to the full text of U.S. patent applications and grants from the USPTO Bulk Data Storage System (BDSS) to identify and classify AI-related patents filed by U.S. public firms between **2007 and 2023**. Each AI patent is assigned to one of **seven functional categories** based on the type of cognitive task it performs.
+We apply large language models (LLMs) to the full text of U.S. patent applications and grants from the USPTO Bulk Data Storage System (BDSS) to identify and classify AI-related patents between **2007 and 2023**. Each AI patent is assigned to one of **seven functional categories** based on the type of cognitive task it performs.
 
-The sample covers **2,307 unique U.S. firms** in CRSP/Compustat that filed **1,562,529 patent applications** from 2007–2023, of which **1,253,239 were granted** by the end of 2023.
+This is a **patent-level dataset**. Each observation is a unique patent, identified by its USPTO grant number, application year, grant year, and AI functional type classification.
 
 ---
 
@@ -37,23 +37,20 @@ Augmenting AI innovations are associated with increased demand for labor; displa
 | Variable | Description |
 |---|---|
 | `patent_id` | USPTO patent grant number |
-| `permno` | CRSP PERMNO firm identifier |
-| `permco` | CRSP PERMCO firm identifier |
 | `app_year` | Patent application year |
 | `grant_year` | Patent grant year |
 | `ai_type` | AI functional category (1–7; see typology above) |
 | `ai_type_label` | AI functional category label (e.g., `Language`, `Perception`) |
-| `augmenting` | =1 if patent belongs to an augmenting type |
-| `displacing` | =1 if patent belongs to a displacing type |
+| `augmenting` | =1 if patent belongs to an augmenting type (high-level cognition) |
+| `displacing` | =1 if patent belongs to a displacing type (low-level cognition) |
 
 ---
 
 ## Data Notes
 
-- Patent–firm matching follows Kogan, Papanikolaou, Seru, and Stoffman (2017), henceforth KPSS, using their linking data between USPTO grant numbers and CRSP PERMNO/PERMCO identifiers.
 - Analysis uses patent **application year** rather than grant year as the primary event date.
 - AI classification is performed at the patent level using LLMs applied to full patent text (title, abstract, and claims).
-- The sample is restricted to utility patents with available examiner information filed by firms in the CRSP/Compustat merged database.
+- The dataset covers utility patents from the USPTO Bulk Data Storage System (BDSS).
 
 ---
 
