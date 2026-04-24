@@ -44,20 +44,45 @@ Patents are classified into seven functional types, ordered according to Newell'
 
 ### LLM-Based Classification
 
-We use the open-source generative AI model **Qwen2.5-14b-Instruct**, developed by Alibaba Cloud and released in September 2024. The model features 14.8 billion parameters and was trained on approximately 18 trillion tokens. As of October 2024, it was the top-performing LLM in its size class, outperforming larger proprietary models such as Gemini-1.5-Pro, Claude 3-Opus, and GPT-4 Turbo on engineering benchmarks.
+We use the open-source generative AI model **Qwen2.5-14b-Instruct**, developed by Alibaba Cloud and released in September 2024 under an open-source license for broad commercial and research use. The model features 14.8 billion parameters and was trained on approximately 18 trillion tokens (https://github.com/QwenLM/Qwen2.5). As of October 2024, it was the top-performing LLM in its size class, outperforming larger proprietary models such as Gemini-1.5-Pro, Claude 3-Opus, and GPT-4 Turbo on engineering benchmarks.
 
 Classification proceeds in two steps:
 
-1. **AI identification**: For each of the 5,323,321 patent applications in the sample (2007–2023), the LLM is queried with a yes/no prompt — e.g., *"Is the following invention directly related to artificial intelligence? Respond with just YES or NO."* — combined with the patent abstract.
+1. **AI identification**: For each of the 5,323,321 patent applications in the sample (2007–2023), the LLM is prompted with a yes/no question combined with the patent abstract — e.g.:
+   > *"Is the following invention directly related to artificial intelligence? Respond with just YES or NO. Abstract: [patent abstract text]"*
 
-2. **AI type classification**: For each AI-identified patent, seven separate yes/no queries determine whether the patent belongs to each of the seven functional types — e.g., *"Is the following invention directly related to artificial intelligence that has perceptual ability? Respond with just YES or NO."* A patent may belong to more than one type.
+2. **AI type classification**: For each AI-identified patent, seven separate yes/no queries determine whether it belongs to each functional type — e.g., for Perception:
+   > *"Is the following invention directly related to artificial intelligence that has perceptual ability? Respond with just YES or NO. [patent abstract text]"*
+
+   A patent may be assigned to more than one type.
 
 ### Validation
 
-We validate the LLM-based classifications using an **LLM-as-a-judge** approach (Zheng, 2023; Gu, 2025; Li, 2025). A random subset of Qwen2.5-14b-Instruct inferences (with explanations) are re-evaluated by four state-of-the-art frontier models from Google, OpenAI, Anthropic, and DeepSeek. Results show that:
+We validate the LLM classifications using an **LLM-as-a-judge** approach (Zheng, 2023; Gu, 2025; Li, 2025). A stratified random sample of Qwen2.5-14b-Instruct inferences (500 patent applications per year, 2007–2023) are re-evaluated by four state-of-the-art frontier models. For AI type classifications, the sample is drawn from among patents previously identified as AI-related, yielding 59,500 type-level inferences (8,500 patents x 7 types). Each inference is re-prompted with an explanation request, and each judge model is asked to determine whether the response is CORRECT or INCORRECT.
 
-- **91.44%** of AI type classifications are deemed correct by the frontier models.
-- **97.23%** of AI versus non-AI identifications are deemed correct.
+**Judge models** (all ranked at or near the top of the LMArena leaderboard among 234 models as of August 2025):
+
+| Judge Model | Developer | Release Date |
+|---|---|---|
+| Gemini 2.5 Pro | Google DeepMind | June 17, 2025 |
+| Claude Opus 4.1 | Anthropic | August 5, 2025 |
+| GPT 4.1 | OpenAI | April 14, 2025 |
+| DeepSeek R1 0528 | DeepSeek | May 28, 2025 |
+
+**Validation accuracy by AI type** (% of inferences judged correct):
+
+| AI Type | Gemini 2.5 Pro | Claude Opus 4.1 | GPT 4.1 | DeepSeek R1 0528 |
+|---|---|---|---|---|
+| Any AI (vs. non-AI) | 97.7% | 96.0% | 97.0% | 98.2% |
+| Language | 95.6% | 92.5% | 97.1% | 97.0% |
+| Perception | 92.2% | 82.6% | 93.6% | 95.7% |
+| Motor Control | 96.6% | 95.9% | 97.9% | 97.9% |
+| Engagement | 90.5% | 77.2% | 87.7% | 91.6% |
+| Decision-Making | 89.5% | 83.0% | 91.8% | 89.6% |
+| Learning | 89.2% | 77.3% | 84.0% | 87.8% |
+| Creativity | 96.7% | 94.0% | 97.1% | 98.8% |
+
+In addition to quantitative validation, we manually review numerous patent classifications and explanations from Qwen2.5-14b-Instruct. These reviews confirm that the model can differentiate fine shades of meaning in patent abstracts — for example, correctly identifying perception-based AI in a patent that does not use the term "perception" explicitly, and correctly excluding a patent involving automated alerts from the engagement category because it does not involve AI-driven conversational interaction with users. Illustrative examples for each AI type are provided in the Internet Appendix.
 
 ---
 
