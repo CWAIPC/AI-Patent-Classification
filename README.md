@@ -30,12 +30,12 @@ Patents are classified into seven functional types, ordered according to Newell'
 
 | # | Type | Description |
 |---|---|---|
-| 1 | Language | Understanding and using language through speaking, listening, reading, or writing |
-| 2 | Perception | Gathering, organizing, and identifying sensory information from external stimuli to gain awareness of the environment |
-| 3 | Motor Control | Guiding or controlling the movement of physical objects in response to the environment |
-| 4 | Engagement | Understanding, interacting with, and responding to the behavior of users |
-| 5 | Decision-Making | Evaluating options based on relevant information and subsequently choosing an alternative or course of action |
-| 6 | Learning | Acquiring new knowledge or conclusions based on evidence, logical reasoning, heuristic reasoning, skills, or values |
+| 1 | Perception | Gathering, organizing, and identifying sensory information from external stimuli to gain awareness of the environment |
+| 2 | Motor Control | Guiding or controlling the movement of physical objects in response to the environment |
+| 3 | Language | Understanding and using language through speaking, listening, reading, or writing |
+| 4 | Decision-Making | Evaluating options based on relevant information and subsequently choosing an alternative or course of action |
+| 5 | Learning | Acquiring new knowledge or conclusions based on evidence, logical reasoning, heuristic reasoning, skills, or values |
+| 6 | Engagement | Understanding, interacting with, and responding to the behavior of users |
 | 7 | Creativity | Transcending traditional ideas, rules, patterns, or relationships to generate new ideas, forms, methods, interpretations, or possibilities |
 
 ---
@@ -74,12 +74,12 @@ We validate the LLM classifications using an **LLM-as-a-judge** approach (Zheng,
 | AI Type | Gemini 2.5 Pro | Claude Opus 4.1 | GPT 4.1 | DeepSeek R1 0528 |
 |---|---|---|---|---|
 | Any AI (vs. non-AI) | 97.7% | 96.0% | 97.0% | 98.2% |
-| Language | 95.6% | 92.5% | 97.1% | 97.0% |
 | Perception | 92.2% | 82.6% | 93.6% | 95.7% |
 | Motor Control | 96.6% | 95.9% | 97.9% | 97.9% |
-| Engagement | 90.5% | 77.2% | 87.7% | 91.6% |
+| Language | 95.6% | 92.5% | 97.1% | 97.0% |
 | Decision-Making | 89.5% | 83.0% | 91.8% | 89.6% |
 | Learning | 89.2% | 77.3% | 84.0% | 87.8% |
+| Engagement | 90.5% | 77.2% | 87.7% | 91.6% |
 | Creativity | 96.7% | 94.0% | 97.1% | 98.8% |
 
 In addition to quantitative validation, we manually review numerous patent classifications and explanations from Qwen2.5-14b-Instruct. These reviews confirm that the model can differentiate fine shades of meaning in patent abstracts — for example, correctly identifying perception-based AI in a patent that does not use the term "perception" explicitly, and correctly excluding a patent involving automated alerts from the engagement category because it does not involve AI-driven conversational interaction with users. Illustrative examples for each AI type are provided in the Internet Appendix.
@@ -94,7 +94,7 @@ In addition to quantitative validation, we manually review numerous patent class
 | `app_year` | Patent application year |
 | `grant_year` | Patent grant year |
 | `ai_type` | AI functional category (1–7; see typology above) |
-| `ai_type_label` | AI functional category label (e.g., `Language`, `Perception`) |
+| `ai_type_label` | AI functional category label (e.g., `Perception`, `Language`) |
 
 ---
 
