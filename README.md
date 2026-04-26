@@ -26,7 +26,7 @@ Extending Newell's theory into a parsimonious framework for classifying AI, we s
 
 ## AI Patent Typology
 
-Patents are classified into seven functional types, ordered according to Newell's theory:
+Patents are classified into seven functional types, according to Newell's theory:
 
 | # | Type | Description |
 |---|---|---|
