@@ -101,7 +101,7 @@ In addition to quantitative validation, we manually review numerous patent class
 ## Data Notes
 
 - Analysis uses patent **application year** rather than grant year as the primary event date.
-- AI classification is performed at the patent level using LLMs applied to full patent text (title, abstract, and claims).
+- AI classification is performed at the patent level using LLMs applied to patent text (title and abstract).
 - The dataset covers utility patents from the USPTO Bulk Data Storage System (BDSS).
 - A single patent may be assigned to more than one functional type.
 
@@ -120,7 +120,7 @@ If you use this dataset, please cite:
 ```bibtex
 @unpublished{ChenWang2026,
   author  = {Chen, Mark A. and Wang, Joanna},
-  title   = {Displacement Versus Augmentation: The Effects of {AI} on Employment Dynamics and Firm Value},
+  title   = {Displacement Versus Augmentation: The Effects of AI on Employment Dynamics and Firm Value},
   note    = {Working paper. Available at SSRN: https://ssrn.com/abstract=5246388},
   year    = {2026},
 }
