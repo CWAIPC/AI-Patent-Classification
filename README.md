@@ -48,7 +48,7 @@ Extending Newell's theory into a parsimonious framework for classifying AI, we s
 
 ### LLM-Based Classification
 
-We use the open-source generative AI model **Qwen2.5-14b-Instruct**, developed by Alibaba Cloud and released in September 2024 under an open-source license for broad commercial and research use. The model features 14.8 billion parameters and was trained on approximately 18 trillion tokens (https://github.com/QwenLM/Qwen2.5). As of October 2024, it was the top-performing LLM in its size class, outperforming larger proprietary models such as Gemini-1.5-Pro, Claude 3-Opus, and GPT-4 Turbo on engineering benchmarks.
+We use the open-source generative AI model **Qwen2.5-14b-Instruct**, developed by Alibaba Cloud and released in September 2024 under an open-source license for broad commercial and research use. The model features 14.8 billion parameters and was trained on approximately 18 trillion tokens (https://github.com/QwenLM/Qwen2.5). As of October 2024, it was the trending LLM in its size class, outperforming larger proprietary models such as Gemini-1.5-Pro, Claude 3-Opus, and GPT-4 Turbo on engineering benchmarks.
 
 Classification proceeds in two steps:
 
@@ -58,20 +58,20 @@ Classification proceeds in two steps:
 2. **AI type classification**: For each AI-identified patent, seven separate yes/no queries determine whether it belongs to each functional type -- e.g., for Perception:
    > *"Is the following invention directly related to artificial intelligence that has perceptual ability? Respond with just YES or NO. [patent abstract text]"*
 
-   A patent may be assigned to more than one type.
+A patent may be classified into multiple types or none of the seven types.
 
 ### Validation
 
-We validate the LLM classifications using an **LLM-as-a-judge** approach (Zheng, 2023; Gu, 2025; Li, 2025). A stratified random sample of Qwen2.5-14b-Instruct inferences (500 patent applications per year, 2007-2023) are re-evaluated by four state-of-the-art frontier models. For AI type classifications, the sample is drawn from among patents previously identified as AI-related, yielding 59,500 type-level inferences (8,500 patents x 7 types). Each inference is re-prompted with an explanation request, and each judge model is asked to determine whether the response is CORRECT or INCORRECT.
+We validate the LLM classifications using an **LLM-as-a-judge** approach (Zheng, 2023; Gu, 2025; Li, 2025). A stratified random sample of Qwen2.5-14b-Instruct inferences (500 patent applications per year, 2007-2023) are re-evaluated by four frontier models. For AI type classifications, the sample is drawn from among patents previously identified as AI-related, yielding 59,500 type-level inferences (8,500 patents x 7 types). Each inference is re-prompted with an explanation request, and each judge model is asked to determine whether the response is CORRECT or INCORRECT.
 
-**Judge models** (all ranked at or near the top of the LMArena leaderboard among 234 models as of August 2025):
+**Judge models**:
 
-| Judge Model | Developer | Release Date |
-|---|---|---|
-| Gemini 2.5 Pro | Google DeepMind | June 17, 2025 |
-| Claude Opus 4.1 | Anthropic | August 5, 2025 |
-| GPT 4.1 | OpenAI | April 14, 2025 |
-| DeepSeek R1 0528 | DeepSeek | May 28, 2025 |
+| Judge Model | Developer |
+|---|---|
+| Gemini 2.5 Pro | Google DeepMind |
+| Claude Opus 4.1 | Anthropic |
+| GPT 4.1 | OpenAI |
+| DeepSeek R1 0528 | DeepSeek |
 
 **Validation accuracy by AI type** (% of inferences judged correct):
 
