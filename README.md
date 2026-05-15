@@ -94,12 +94,14 @@ In addition to quantitative validation, we manually review numerous patent class
 
 | Variable | Description |
 |---|---|
-| `patent_id` | USPTO patent grant number |
-| `app_year` | Patent application year |
-| `grant_year` | Patent grant year |
-| `is_ai` | Binary indicator equal to 1 if the patent is classified as AI-related, 0 otherwise |
-| `ai_type` | AI functional category (1-7; see typology above); missing for non-AI patents |
-| `ai_type_label` | AI functional category label (e.g., `Perception`, `Language`); missing for non-AI patents |
+| `app_number` | USPTO patent application serial number |
+| `filing_date` | Application filing date (YYYY-MM-DD) |
+| `pub_date` | Pre-grant publication date (YYYY-MM-DD); missing if not published before grant |
+| `patent_id` | USPTO patent grant number; non-missing if granted as of March 2026 |
+| `grant_date` | Patent grant date (YYYY-MM-DD); non-missing if granted as of March 2026 |
+| `is_ai` | 1 if AI-related, 0 otherwise |
+| `ai_type` | AI functional category (1–7); missing for non-AI patents |
+| `ai_type_label` | AI functional category label; missing for non-AI patents |
 
 ---
 
