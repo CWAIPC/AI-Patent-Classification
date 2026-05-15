@@ -98,7 +98,6 @@ In addition to quantitative validation, we manually review numerous patent class
 
 - **Firm AI adoption**: Link to USPTO assignee data or PatentsView to construct firm-year AI patenting measures as proxies for firm-level AI investment and adoption.
 - **Technology trends**: Track the rise of AI patenting by functional type across industries and over time.
-- **Empirical research**: Use AI patent counts or shares as independent or dependent variables in cross-sectional, panel, or event-study designs.
 
 ---
 
