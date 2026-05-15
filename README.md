@@ -10,7 +10,7 @@ This repository provides the AI patent classification dataset for:
 
 This dataset enables researchers to measure **firm-level AI adoption** using patent-based proxies. By linking patent applications to their assignee firms — via USPTO assignee records or PatentsView — researchers can construct firm-year measures of AI patenting intensity and track the type of AI technology being developed across firms over time.
 
-We apply large language models (LLMs) to the full text of U.S. patent applications from the USPTO Bulk Data Storage System (BDSS) to identify and classify AI-related patents between **2007 and 2026**. Each patent application receives a binary **AI vs. non-AI** indicator. AI patents are further assigned to one or more of **seven functional categories** based on the type of cognitive task they perform.
+We apply large language models (LLMs) to the full text of U.S. patent applications from the USPTO Bulk Data Storage System (BDSS) to identify and classify AI-related patents between **2007 and 2026**. Each patent application receives a binary **AI vs. non-AI** indicator. AI patents are further assigned to one or more of **seven functional categories** — Perception AI, Motor Control AI, Language AI, Decision-Making AI, Learning AI, Engagement AI, and Creativity AI — based on the type of cognitive task they perform.
 
 This is a **patent-application-level dataset**. Each observation is a unique patent application, identified by its USPTO application number, filing date, pre-grant publication date, grant number and grant date (if granted as of March 2026), AI indicator, and AI functional type classification(s).
 
@@ -24,7 +24,7 @@ Motivated by the oft-discussed parallels between AI and human intelligence, we p
 
 We draw upon the unified theory of cognition proposed by Allen Newell (1990), a founder of modern AI, which holds that all human cognitive behavior arises from mechanisms in six major areas: (1) problem-solving, decision-making, routine action; (2) memory, learning, skill; (3) perception, motor behavior; (4) language; (5) motivation, emotion; and (6) imagining, dreaming, daydreaming.
 
-Extending Newell's theory into a parsimonious framework for classifying AI, we synthesize descriptions from the psychology, cognitive science, and computer science literatures to propose **seven functional AI capabilities**. Three of Newell's cognitive areas map directly to single AI capabilities -- Language, Decision-Making, and Learning. Perception and Motor Control are treated as two distinct but related capabilities. Engagement (with human users or the environment) represents Newell's motivation/emotion mechanisms, and Creativity (generation of novel content) embodies his imagining/daydreaming processes.
+Extending Newell's theory into a parsimonious framework for classifying AI, we synthesize descriptions from the psychology, cognitive science, and computer science literatures to propose **seven functional AI capabilities**. Three of Newell's cognitive areas map directly to single AI capabilities — Language, Decision-Making, and Learning. Perception and Motor Control are treated as two distinct but related capabilities. Engagement (with human users or the environment) represents Newell's motivation/emotion mechanisms, and Creativity (generation of novel content) embodies his imagining/daydreaming processes.
 
 ---
 
@@ -54,7 +54,7 @@ We use the open-source generative AI model **Qwen2.5-14b-Instruct**, developed b
 
 Classification proceeds in two steps:
 
-1. **AI identification**: For each of the 5,323,321 patent applications in the sample (2007-2026), the LLM is prompted with a yes/no question combined with the patent abstract -- e.g.:
+1. **AI identification**: For each of the 6,265,985 patent applications in the sample (2007–2026), the LLM is prompted with a yes/no question combined with the patent abstract — e.g.:
    > *"Is the following invention directly related to artificial intelligence? Respond with just YES or NO. Abstract: [patent abstract text]"*
 
 2. **AI type classification**: For each AI-identified patent, seven separate yes/no queries determine whether it belongs to each functional type -- e.g., for Perception:
@@ -97,15 +97,15 @@ In addition to quantitative validation, we manually review numerous patent class
 | Variable | Description |
 |---|---|
 | `is_ai` | 1 if directly AI-related, 0 otherwise |
-| `perc2` | 1 if AI with **perceptual ability**; 0 if AI but not this type; -1 if not AI |
-| `moto12` | 1 if AI with **motor control**; 0 if AI but not this type; -1 if not AI |
-| `lang1` | 1 if AI with **language ability**; 0 if AI but not this type; -1 if not AI |
-| `deci1` | 1 if AI with **decision-making ability**; 0 if AI but not this type; -1 if not AI |
-| `lear1` | 1 if AI with **learning ability**; 0 if AI but not this type; -1 if not AI |
-| `enga1` | 1 if AI with **engagement ability**; 0 if AI but not this type; -1 if not AI |
-| `crea4` | 1 if AI with **content generation (creativity)**; 0 if AI but not this type; -1 if not AI |
+| `perception` | 1 if **Perception AI**, 0 otherwise |
+| `motor_control` | 1 if **Motor Control AI**, 0 otherwise |
+| `language` | 1 if **Language AI**, 0 otherwise |
+| `decision_making` | 1 if **Decision-Making AI**, 0 otherwise |
+| `learning` | 1 if **Learning AI**, 0 otherwise |
+| `engagement` | 1 if **Engagement AI**, 0 otherwise |
+| `creativity` | 1 if **Creativity AI**, 0 otherwise |
 
-The seven functional type variables (`perc2` through `crea4`) correspond to the seven AI capabilities in Table 1. They are populated only for AI-identified patents (`is_ai = 1`); for non-AI patents all seven are set to -1. A single patent may be assigned to more than one functional type.
+The seven functional type variables correspond to the seven AI capabilities in Table 1. They are populated only for AI-identified patents (`is_ai = 1`); for non-AI patents all seven are set to 0. A single patent may be assigned to more than one functional type.
 
 ---
 
@@ -122,7 +122,7 @@ The seven functional type variables (`perc2` through `crea4`) correspond to the 
 - AI classification is performed at the application level using LLMs applied to patent abstracts.
 - The dataset covers utility patents from the USPTO Bulk Data Storage System (BDSS).
 - A single patent may be assigned to more than one functional type.
-- The `is_ai` indicator is assigned in Step 1 of the classification pipeline; the seven functional type variables (`perc2`, `moto12`, `lang1`, `deci1`, `lear1`, `enga1`, `crea4`) are assigned in Step 2 and are set to -1 for non-AI patents (`is_ai = 0`).
+- The `is_ai` indicator is assigned in Step 1 of the classification pipeline; the seven functional type variables (`perception`, `motor_control`, `language`, `decision_making`, `learning`, `engagement`, `creativity`) are assigned in Step 2 and are set to 0 for non-AI patents (`is_ai = 0`).
 - For 2007–2023, `app_number` is the USPTO 8-digit application serial number (e.g., `18341516`). For 2024–2026, it is the full formatted application number (e.g., `US-202318341516-A`).
 
 ---
@@ -204,5 +204,5 @@ Wang, Y., Hahm, S., and Hammer, J. (2022). What is AI literacy? Competencies and
 
 For questions about the data, please contact:
 
-- Mark A. Chen -- Georgia State University (machen@gsu.edu)
-- Joanna Wang -- Peking University HSBC Business School (joannawang@phbs.pku.edu.cn)
+- Mark A. Chen — Georgia State University (machen@gsu.edu)
+- Joanna Wang — Peking University HSBC Business School (joannawang@phbs.pku.edu.cn)

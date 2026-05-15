@@ -1,4 +1,6 @@
-data/
+data/*.csv
+data/*.dta
+data/ai_patents_2007_2026.zip
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
