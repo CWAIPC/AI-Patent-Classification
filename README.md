@@ -73,20 +73,7 @@ We validate the LLM classifications using an **LLM-as-a-judge** approach (Zheng,
 | GPT 4.1 | OpenAI |
 | DeepSeek R1 0528 | DeepSeek |
 
-**Validation accuracy by AI type** (% of inferences judged correct):
-
-| AI Type | Gemini 2.5 Pro | Claude Opus 4.1 | GPT 4.1 | DeepSeek R1 0528 |
-|---|---|---|---|---|
-| Any AI (vs. non-AI) | 97.7% | 96.0% | 97.0% | 98.2% |
-| Perception | 92.2% | 82.6% | 93.6% | 95.7% |
-| Motor Control | 96.6% | 95.9% | 97.9% | 97.9% |
-| Language | 95.6% | 92.5% | 97.1% | 97.0% |
-| Decision-Making | 89.5% | 83.0% | 91.8% | 89.6% |
-| Learning | 89.2% | 77.3% | 84.0% | 87.8% |
-| Engagement | 90.5% | 77.2% | 87.7% | 91.6% |
-| Creativity | 96.7% | 94.0% | 97.1% | 98.8% |
-
-In addition to quantitative validation, we manually review numerous patent classifications and explanations from Qwen2.5-14b-Instruct. These reviews confirm that the model can differentiate fine shades of meaning in patent abstracts -- for example, correctly identifying perception-based AI in a patent that does not use the term "perception" explicitly, and correctly excluding a patent involving automated alerts from the engagement category because it does not involve AI-driven conversational interaction with users. Illustrative examples for each AI type are provided in the Internet Appendix.
+In addition to quantitative validation, we manually review numerous patent classifications and explanations from Qwen2.5-14b-Instruct. These reviews confirm that the model can differentiate fine shades of meaning in patent abstracts. For example, correctly identifying perception-based AI in a patent that does not use the term "perception" explicitly, and correctly excluding a patent involving automated alerts from the engagement category because it does not involve AI-driven conversational interaction with users. Illustrative examples for each AI type and more detailed validation performance are provided in the Internet Appendix of Chen and Wang (2026).
 
 ---
 
