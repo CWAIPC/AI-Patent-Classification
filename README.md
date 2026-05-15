@@ -12,7 +12,7 @@ This dataset enables researchers to measure **firm-level AI adoption** using pat
 
 We apply large language models (LLMs) to the full text of U.S. patent applications from the USPTO Bulk Data Storage System (BDSS) to identify and classify AI-related patents between **2007 and 2026**. Each patent application receives a binary **AI vs. non-AI** indicator. AI patents are further assigned to one or more of **seven functional categories** — Perception AI, Motor Control AI, Language AI, Decision-Making AI, Learning AI, Engagement AI, and Creativity AI — based on the type of cognitive task they perform.
 
-This is a **patent-application-level dataset**. Each observation is a unique patent application, identified by its USPTO application number, filing date, pre-grant publication date, grant number and grant date (if granted as of March 2026), AI indicator, and AI functional type classification(s).
+This is a **patent-application-level dataset**. Each observation is a unique patent application, identified by its USPTO application number, filing date, pre-grant publication date, grant number and grant date (if granted as of March 31, 2026), AI indicator, and AI functional type classification(s).
 
 ---
 
@@ -89,8 +89,8 @@ In addition to quantitative validation, we manually review numerous patent class
 | `filing_date` | Application filing date (YYYY-MM-DD) |
 | `pub_number` | Pre-grant publication number (e.g., US-2024004506-A1) |
 | `pub_date` | Pre-grant publication date (YYYY-MM-DD) |
-| `patent_id` | USPTO patent grant number; empty if not granted as of March 2026 |
-| `grant_date` | Patent grant date (YYYY-MM-DD); empty if not granted as of March 2026 |
+| `patent_id` | USPTO patent grant number; empty if not granted as of March 31, 2026 |
+| `grant_date` | Patent grant date (YYYY-MM-DD); empty if not granted as of March 31, 2026 |
 
 ### AI Classification
 
@@ -118,12 +118,12 @@ The seven functional type variables correspond to the seven AI capabilities in T
 
 ## Data Notes
 
-- `filing_date` is used as the primary event date; `grant_date` and `patent_id` are non-empty only for applications granted as of March 2026.
+- `filing_date` is used as the primary event date; `grant_date` and `patent_id` are non-empty only for applications granted as of March 31, 2026.
 - AI classification is performed at the application level using LLMs applied to patent abstracts.
 - The dataset covers utility patents from the USPTO Bulk Data Storage System (BDSS).
 - A single patent may be assigned to more than one functional type.
 - The `is_ai` indicator is assigned in Step 1 of the classification pipeline; the seven functional type variables (`perception`, `motor_control`, `language`, `decision_making`, `learning`, `engagement`, `creativity`) are assigned in Step 2 and are set to 0 for non-AI patents (`is_ai = 0`).
-- For 2007–2023, `app_number` is the USPTO 8-digit application serial number (e.g., `18341516`). For 2024–2026, it is the full formatted application number (e.g., `US-202318341516-A`).
+- `app_number` uses the full formatted application number (e.g., `US-202318341516-A`) consistently across all years.
 
 ---
 
