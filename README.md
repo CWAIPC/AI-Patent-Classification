@@ -81,16 +81,31 @@ In addition to quantitative validation, we manually review numerous patent class
 
 ## Key Variables
 
+### Identifiers and Patent Status
+
 | Variable | Description |
 |---|---|
 | `app_number` | USPTO patent application serial number |
 | `filing_date` | Application filing date (YYYY-MM-DD) |
-| `pub_date` | Pre-grant publication date (YYYY-MM-DD); missing if not published before grant |
-| `patent_id` | USPTO patent grant number; non-missing if granted as of March 2026 |
-| `grant_date` | Patent grant date (YYYY-MM-DD); non-missing if granted as of March 2026 |
-| `is_ai` | 1 if AI-related, 0 otherwise |
-| `ai_type` | AI functional category (1–7); missing for non-AI patents |
-| `ai_type_label` | AI functional category label; missing for non-AI patents |
+| `pub_number` | Pre-grant publication number (e.g., US-2024004506-A1) |
+| `pub_date` | Pre-grant publication date (YYYY-MM-DD) |
+| `patent_id` | USPTO patent grant number; empty if not granted as of March 2026 |
+| `grant_date` | Patent grant date (YYYY-MM-DD); empty if not granted as of March 2026 |
+
+### AI Classification
+
+| Variable | Description |
+|---|---|
+| `is_ai` | 1 if directly AI-related, 0 otherwise |
+| `perc2` | 1 if AI with **perceptual ability**; 0 if AI but not this type; -1 if not AI |
+| `moto12` | 1 if AI with **motor control**; 0 if AI but not this type; -1 if not AI |
+| `lang1` | 1 if AI with **language ability**; 0 if AI but not this type; -1 if not AI |
+| `deci1` | 1 if AI with **decision-making ability**; 0 if AI but not this type; -1 if not AI |
+| `lear1` | 1 if AI with **learning ability**; 0 if AI but not this type; -1 if not AI |
+| `enga1` | 1 if AI with **engagement ability**; 0 if AI but not this type; -1 if not AI |
+| `crea4` | 1 if AI with **content generation (creativity)**; 0 if AI but not this type; -1 if not AI |
+
+The seven functional type variables (`perc2` through `crea4`) correspond to the seven AI capabilities in Table 1. They are populated only for AI-identified patents (`is_ai = 1`); for non-AI patents all seven are set to -1. A single patent may be assigned to more than one functional type.
 
 ---
 
@@ -103,11 +118,12 @@ In addition to quantitative validation, we manually review numerous patent class
 
 ## Data Notes
 
-- `filing_date` is used as the primary event date; `grant_date` and `patent_id` are non-missing only for applications granted as of March 2026.
-- AI classification is performed at the application level using LLMs applied to patent text (title and abstract).
+- `filing_date` is used as the primary event date; `grant_date` and `patent_id` are non-empty only for applications granted as of March 2026.
+- AI classification is performed at the application level using LLMs applied to patent abstracts.
 - The dataset covers utility patents from the USPTO Bulk Data Storage System (BDSS).
 - A single patent may be assigned to more than one functional type.
-- The `is_ai` indicator is assigned in Step 1 of the classification pipeline; functional type labels are assigned in Step 2 and are only populated for AI patents (`is_ai = 1`).
+- The `is_ai` indicator is assigned in Step 1 of the classification pipeline; the seven functional type variables (`perc2`, `moto12`, `lang1`, `deci1`, `lear1`, `enga1`, `crea4`) are assigned in Step 2 and are set to -1 for non-AI patents (`is_ai = 0`).
+- For 2007–2023, `app_number` is the USPTO 8-digit application serial number (e.g., `18341516`). For 2024–2026, it is the full formatted application number (e.g., `US-202318341516-A`).
 
 ---
 
