@@ -8,9 +8,11 @@ This repository provides the AI patent classification dataset for:
 
 ## Dataset Description
 
-We apply large language models (LLMs) to the full text of U.S. patent applications and grants from the USPTO Bulk Data Storage System (BDSS) to identify and classify AI-related patents between **2007 and 2026**. Each patent in the dataset receives a binary **AI vs. non-AI** indicator. AI patents are further assigned to one or more of **seven functional categories** based on the type of cognitive task they perform.
+This dataset enables researchers to measure **firm-level AI adoption** using patent-based proxies. By linking patent applications to their assignee firms — via USPTO assignee records or PatentsView — researchers can construct firm-year measures of AI patenting intensity and track the type of AI technology being developed across firms over time.
 
-This is a **patent-level dataset**. Each observation is a unique patent, identified by its USPTO grant number, application year, grant year, AI indicator, and AI functional type classification(s).
+We apply large language models (LLMs) to the full text of U.S. patent applications from the USPTO Bulk Data Storage System (BDSS) to identify and classify AI-related patents between **2007 and 2026**. Each patent application receives a binary **AI vs. non-AI** indicator. AI patents are further assigned to one or more of **seven functional categories** based on the type of cognitive task they perform.
+
+This is a **patent-application-level dataset**. Each observation is a unique patent application, identified by its USPTO application number, filing date, pre-grant publication date, grant number and grant date (if granted as of March 2026), AI indicator, and AI functional type classification(s).
 
 ---
 
@@ -92,10 +94,18 @@ In addition to quantitative validation, we manually review numerous patent class
 
 ---
 
+## Suggested Uses
+
+- **Firm AI adoption**: Link to USPTO assignee data or PatentsView to construct firm-year AI patenting measures as proxies for firm-level AI investment and adoption.
+- **Technology trends**: Track the rise of AI patenting by functional type across industries and over time.
+- **Empirical research**: Use AI patent counts or shares as independent or dependent variables in cross-sectional, panel, or event-study designs.
+
+---
+
 ## Data Notes
 
-- Analysis uses patent **application year** rather than grant year as the primary event date.
-- AI classification is performed at the patent level using LLMs applied to patent text (title and abstract).
+- `filing_date` is used as the primary event date; `grant_date` and `patent_id` are non-missing only for applications granted as of March 2026.
+- AI classification is performed at the application level using LLMs applied to patent text (title and abstract).
 - The dataset covers utility patents from the USPTO Bulk Data Storage System (BDSS).
 - A single patent may be assigned to more than one functional type.
 - The `is_ai` indicator is assigned in Step 1 of the classification pipeline; functional type labels are assigned in Step 2 and are only populated for AI patents (`is_ai = 1`).
