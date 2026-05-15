@@ -8,7 +8,7 @@ This repository provides the AI patent classification dataset for:
 
 ## Dataset Description
 
-We apply large language models (LLMs) to the full text of U.S. patent applications and grants from the USPTO Bulk Data Storage System (BDSS) to identify and classify AI-related patents between **2007 and 2023**. Each patent in the dataset receives a binary **AI vs. non-AI** indicator. AI patents are further assigned to one or more of **seven functional categories** based on the type of cognitive task they perform.
+We apply large language models (LLMs) to the full text of U.S. patent applications and grants from the USPTO Bulk Data Storage System (BDSS) to identify and classify AI-related patents between **2007 and 2026**. Each patent in the dataset receives a binary **AI vs. non-AI** indicator. AI patents are further assigned to one or more of **seven functional categories** based on the type of cognitive task they perform.
 
 This is a **patent-level dataset**. Each observation is a unique patent, identified by its USPTO grant number, application year, grant year, AI indicator, and AI functional type classification(s).
 
@@ -52,7 +52,7 @@ We use the open-source generative AI model **Qwen2.5-14b-Instruct**, developed b
 
 Classification proceeds in two steps:
 
-1. **AI identification**: For each of the 5,323,321 patent applications in the sample (2007-2023), the LLM is prompted with a yes/no question combined with the patent abstract -- e.g.:
+1. **AI identification**: For each of the 5,323,321 patent applications in the sample (2007-2026), the LLM is prompted with a yes/no question combined with the patent abstract -- e.g.:
    > *"Is the following invention directly related to artificial intelligence? Respond with just YES or NO. Abstract: [patent abstract text]"*
 
 2. **AI type classification**: For each AI-identified patent, seven separate yes/no queries determine whether it belongs to each functional type -- e.g., for Perception:
@@ -62,7 +62,7 @@ A patent may be classified into multiple types or none of the seven types.
 
 ### Validation
 
-We validate the LLM classifications using an **LLM-as-a-judge** approach (Zheng, 2023; Gu, 2025; Li, 2025). A stratified random sample of Qwen2.5-14b-Instruct inferences (500 patent applications per year, 2007-2023) are re-evaluated by four frontier models. For AI type classifications, the sample is drawn from among patents previously identified as AI-related, yielding 59,500 type-level inferences (8,500 patents x 7 types). Each inference is re-prompted with an explanation request, and each judge model is asked to determine whether the response is CORRECT or INCORRECT.
+We validate the LLM classifications using an **LLM-as-a-judge** approach (Zheng, 2023; Gu, 2025; Li, 2025). A stratified random sample of Qwen2.5-14b-Instruct inferences (500 patent applications per year, 2007-2026) are re-evaluated by four frontier models. For AI type classifications, the sample is drawn from among patents previously identified as AI-related, yielding 59,500 type-level inferences (8,500 patents x 7 types). Each inference is re-prompted with an explanation request, and each judge model is asked to determine whether the response is CORRECT or INCORRECT.
 
 **Judge models**:
 
