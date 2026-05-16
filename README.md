@@ -8,9 +8,9 @@ This repository provides the AI patent classification dataset for:
 
 ## Dataset Description
 
-This dataset enables researchers to measure **firm-level AI adoption** using patent-based proxies. By linking patent applications to their assignee firms — via USPTO assignee records or PatentsView — researchers can construct firm-year measures of AI patenting intensity and track the type of AI technology being developed across firms over time.
+This dataset enables researchers to measure **firm-level AI adoption** using patent-based proxies. By linking patent applications to their assignee firms (via USPTO assignee records or PatentsView), researchers can construct firm-year measures of AI patenting intensity and track the type of AI technology being developed across firms over time.
 
-We apply large language models (LLMs) to the full text of U.S. patent applications from the USPTO Bulk Data Storage System (BDSS) to identify and classify AI-related patents between **2007 and 2026**. AI patents are assigned to one or more of **seven functional categories** — Perception AI, Motor Control AI, Language AI, Decision-Making AI, Learning AI, Engagement AI, and Creativity AI — based on the type of cognitive task they perform.
+We apply large language models (LLMs) to the full text of U.S. patent applications from the USPTO Bulk Data Storage System (BDSS) to identify and classify AI-related patents between **2007 and 2026**. AI patents are assigned to one or more of **seven functional categories**: Perception AI, Motor Control AI, Language AI, Decision-Making AI, Learning AI, Engagement AI, and Creativity AI, based on the type of cognitive task they perform.
 
 This is a **patent-application-level dataset** containing only AI-identified patents. Each observation is a unique AI patent application, identified by its USPTO application number, filing date, pre-grant publication date, grant number and grant date (if granted as of March 31, 2026), and AI functional type classification(s).
 
@@ -24,7 +24,7 @@ Motivated by the oft-discussed parallels between AI and human intelligence, we p
 
 We draw upon the unified theory of cognition proposed by Allen Newell (1990), a founder of modern AI, which holds that all human cognitive behavior arises from mechanisms in six major areas: (1) problem-solving, decision-making, routine action; (2) memory, learning, skill; (3) perception, motor behavior; (4) language; (5) motivation, emotion; and (6) imagining, dreaming, daydreaming.
 
-Extending Newell's theory into a parsimonious framework for classifying AI, we synthesize descriptions from the psychology, cognitive science, and computer science literatures to propose **seven functional AI capabilities**. Three of Newell's cognitive areas map directly to single AI capabilities — Language, Decision-Making, and Learning. Perception and Motor Control are treated as two distinct but related capabilities. Engagement (with human users or the environment) represents Newell's motivation/emotion mechanisms, and Creativity (generation of novel content) embodies his imagining/daydreaming processes.
+Extending Newell's theory into a parsimonious framework for classifying AI, we synthesize descriptions from the psychology, cognitive science, and computer science literatures to propose **seven functional AI capabilities**. Three of Newell's cognitive areas map directly to single AI capabilities: Language, Decision-Making, and Learning. Perception and Motor Control are treated as two distinct but related capabilities. Engagement (with human users or the environment) represents Newell's motivation/emotion mechanisms, and Creativity (generation of novel content) embodies his imagining/daydreaming processes.
 
 ---
 
@@ -57,14 +57,14 @@ Classification proceeds in two steps:
 1. **AI identification**: For each of the 6,265,985 patent applications screened (2007–2026), the LLM is prompted with a yes/no question combined with the patent abstract — e.g.:
    > *"Is the following invention directly related to artificial intelligence? Respond with just YES or NO. Abstract: [patent abstract text]"*
 
-2. **AI type classification**: For each of the 563,383 AI-identified patents, seven separate yes/no queries determine whether it belongs to each functional type — e.g., for Perception:
+2. **AI type classification**: For each of the 563,383 AI-identified patents, seven separate yes/no queries determine whether it belongs to each functional type, e.g., for Perception:
    > *"Is the following invention directly related to artificial intelligence that has perceptual ability? Respond with just YES or NO. [patent abstract text]"*
 
 A patent may be classified into multiple types or none of the seven types.
 
 ### Validation
 
-We validate the LLM classifications using an **LLM-as-a-judge** approach (Zheng, 2023; Gu, 2025; Li, 2025). A stratified random sample of Qwen2.5-14b-Instruct inferences (500 patent applications per year, 2007-2026) are re-evaluated by four frontier models. For AI type classifications, the sample is drawn from among patents previously identified as AI-related, yielding 59,500 type-level inferences (8,500 patents x 7 types). Each inference is re-prompted with an explanation request, and each judge model is asked to determine whether the response is CORRECT or INCORRECT.
+We validate the LLM classifications using an **LLM-as-a-judge** approach (Zheng, 2023; Gu, 2025; Li, 2025). A stratified random sample of Qwen2.5-14b-Instruct inferences (500 patent applications per year, 2007-2026) are re-evaluated by four frontier models. For AI type classifications, the sample is drawn from among patents previously identified as AI-related, yielding 70,000 type-level inferences (10,000 patents x 7 types). Each inference is re-prompted with an explanation request, and each judge model is asked to determine whether the response is CORRECT or INCORRECT.
 
 **Judge models**:
 
@@ -205,5 +205,5 @@ Wang, Y., Hahm, S., and Hammer, J. (2022). What is AI literacy? Competencies and
 
 For questions about the data, please contact:
 
-- Mark A. Chen — Georgia State University (machen@gsu.edu)
-- Joanna Wang — Peking University HSBC Business School (joannawang@phbs.pku.edu.cn)
+- Mark A. Chen, Georgia State University (machen@gsu.edu)
+- Joanna Wang, Peking University HSBC Business School (joannawang@phbs.pku.edu.cn)
