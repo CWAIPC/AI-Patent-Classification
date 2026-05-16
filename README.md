@@ -57,7 +57,7 @@ Classification proceeds in two steps:
 1. **AI identification**: For each of the 6,265,985 patent applications screened (2007–2026), the LLM is prompted with a yes/no question combined with the patent abstract — e.g.:
    > *"Is the following invention directly related to artificial intelligence? Respond with just YES or NO. Abstract: [patent abstract text]"*
 
-2. **AI type classification**: For each of the 567,668 AI-identified patents, seven separate yes/no queries determine whether it belongs to each functional type — e.g., for Perception:
+2. **AI type classification**: For each of the 563,383 AI-identified patents, seven separate yes/no queries determine whether it belongs to each functional type — e.g., for Perception:
    > *"Is the following invention directly related to artificial intelligence that has perceptual ability? Respond with just YES or NO. [patent abstract text]"*
 
 A patent may be classified into multiple types or none of the seven types.
@@ -118,7 +118,7 @@ The seven functional type variables correspond to the seven AI capabilities in T
 
 ## Data Notes
 
-- The dataset contains only AI-identified patents (567,668 observations). Non-AI applications are excluded.
+- The dataset contains only AI-identified patents (563,383 observations). Non-AI applications are excluded.
 - `filing_date` is used as the primary event date; `grant_date` and `patent_id` are non-empty only for applications granted as of March 31, 2026.
 - AI classification is performed at the application level using LLMs applied to patent abstracts.
 - The dataset covers utility patents from the USPTO Bulk Data Storage System (BDSS).
