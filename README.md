@@ -161,6 +161,8 @@ Fox, J., Cooper, R., and Glasspool, D. (2013). A canonical theory of dynamic dec
 
 Goertzel, B. (2014). Artificial general intelligence: Concept, state of the art, and future prospects. *Journal of Artificial General Intelligence*, 5(1), 1-48.
 
+Gu, J. et al. (2025). A survey on LLM-as-a-judge. arXiv:2411.15594v5. https://doi.org/10.48550/arXiv.2411.15594
+
 Goertzel, B., and Pennachin, C. (2006). *Artificial General Intelligence*. Springer.
 
 Greeno, J.G., Collins, A.M., and Resnick, L.B. (1996). Cognition and learning. In D.C. Berliner and R.C. Calfee (Eds.), *Handbook of Educational Psychology* (pp. 15-46). Macmillan.
@@ -175,6 +177,8 @@ Kravchenko, A.V. (2007). Essential properties of language, or, why language is n
 
 LeCun, Y., Bengio, Y., and Hinton, G. (2015). Deep learning. *Nature*, 521(7553), 436-444.
 
+Li, D. et al. (2025). From generation to judgment: Opportunities and challenges of LLM-as-a-judge. arXiv:2411.16594v6. https://doi.org/10.48550/arXiv.2411.16594
+
 Newell, A. (1990). *Unified Theories of Cognition*. Harvard University Press.
 
 Pelaprat, E., and Cole, M. (2011). "Minding the gap": Imagination, creativity and human cognition. *Integrative Psychological and Behavioral Science*, 45(4), 397-418.
@@ -182,8 +186,6 @@ Pelaprat, E., and Cole, M. (2011). "Minding the gap": Imagination, creativity an
 Pomerol, J.C. (1997). Artificial intelligence and human decision making. *European Journal of Operational Research*, 99(1), 3-25.
 
 Rosenbaum, D.A. (2009). *Human Motor Control* (2nd ed.). Academic Press.
-
-Ryan, R.M., and Deci, E.L. (2000). Intrinsic and extrinsic motivations: Classic definitions and new directions. *Contemporary Educational Psychology*, 25(1), 54-67.
 
 Silver, D., Singh, S., Precup, D., and Sutton, R.S. (2021). Reward is enough. *Artificial Intelligence*, 299, 103535.
 
@@ -198,6 +200,8 @@ Stokes, P.D. (2014). Thinking inside the box: Creativity, constraints, and the c
 Turing, A.M. (1950). Computing machinery and intelligence. *Mind*, 59(236), 433-460.
 
 Wang, Y., Hahm, S., and Hammer, J. (2022). What is AI literacy? Competencies and design considerations. In *Proceedings of the 2022 CHI Conference on Human Factors in Computing Systems* (CHI '22). ACM.
+
+Zheng, L. et al. (2023). Judging LLM-as-a-judge with MT-Bench and Chatbot Arena. *Advances in Neural Information Processing Systems*, 36 (NeurIPS 2023).
 
 ---
 
