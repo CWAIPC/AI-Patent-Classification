@@ -118,7 +118,7 @@ The seven functional type variables correspond to the seven AI capabilities in T
 
 ## Data Notes
 
-- The dataset contains only AI-identified patents (563,383 observations). Non-AI applications are excluded.
+- The dataset contains only AI patents (563,383 observations). Non-AI patent applications are excluded.
 - `filing_date` is used as the primary event date; `grant_date` and `patent_id` are non-empty only for applications granted as of March 31, 2026.
 - AI classification is performed at the application level using LLMs applied to patent abstracts.
 - The dataset covers utility patents from the USPTO Bulk Data Storage System (BDSS).
