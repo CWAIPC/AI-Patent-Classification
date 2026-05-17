@@ -50,7 +50,7 @@ Extending Newell's theory into a parsimonious framework for classifying AI, we s
 
 ### LLM-Based Classification
 
-We use the open-source generative AI model **Qwen2.5-14b-Instruct**, developed by Alibaba Cloud and released in September 2024 under an open-source license for broad commercial and research use. The model features 14.8 billion parameters and was trained on approximately 18 trillion tokens (https://github.com/QwenLM/Qwen2.5). As of October 2024, it was the trending LLM in its size class, outperforming larger proprietary models such as Gemini-1.5-Pro, Claude 3-Opus, and GPT-4 Turbo on engineering benchmarks.
+We use the open-source generative AI model **Qwen2.5-14b-Instruct**, developed by Alibaba Cloud and released in September 2024 under an open-source license for broad commercial and research use. The model features 14.8 billion parameters and was trained on approximately 18 trillion tokens (https://huggingface.co/Qwen/Qwen2.5-14B-Instruct). As of October 2024, it was the trending LLM in its size class, outperforming larger proprietary models such as Gemini-1.5-Pro, Claude 3-Opus, and GPT-4 Turbo on engineering benchmarks.
 
 Classification proceeds in two steps:
 
