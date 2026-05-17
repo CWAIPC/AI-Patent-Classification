@@ -9,11 +9,11 @@ The dataset is used in the following paper:
 
 ## Dataset Description
 
-This is a **patent-application-level dataset** of AI-related U.S. patents with pre-grant publication dates from **May 2007 to March 2026**. We apply large language models (LLMs) to patent abstracts from the USPTO Bulk Data Storage System (BDSS) to identify AI-related patents and classify them into **seven functional categories**: Perception AI, Motor Control AI, Language AI, Decision-Making AI, Learning AI, Engagement AI, and Creativity AI, based on the type of cognitive task they perform.
+This is a **patent-level dataset** of AI-related U.S. patent applications with pre-grant publication dates from **May 2007 to March 2026**. We apply large language models (LLMs) to patent abstracts from the USPTO Bulk Data Storage System (BDSS) to identify AI-related patents and classify them into **seven functional categories**: Perception AI, Motor Control AI, Language AI, Decision-Making AI, Learning AI, Engagement AI, and Creativity AI, based on the type of cognitive task they perform.
 
 Each observation is a unique AI patent application, identified by its USPTO application number, filing date, pre-grant publication date, grant number and grant date (if granted as of March 31, 2026), and AI functional type classification(s).
 
-In Chen and Wang (2026), this dataset is used to construct firm-level AI patenting measures as proxies for AI adoption, by linking patent applications to their assignee firms via USPTO assignee records or PatentsView.
+In Chen and Wang (2026), this dataset is used to construct firm-level measures of AI patenting by linking patent applications to their assignee firms via USPTO assignee records or PatentsView.
 
 ---
 
@@ -23,9 +23,9 @@ A commonly-held view is that AI consists of computing systems that can perform t
 
 Motivated by the oft-discussed parallels between AI and human intelligence, we propose to classify AI according to key cognitive functions. In particular, we develop a functional typology that associates each instance of AI with one or more kinds of human-like cognition.
 
-We draw upon the unified theory of cognition proposed by Allen Newell (1990), a founder of modern AI, which holds that all human cognitive behavior arises from mechanisms in six major areas: (1) problem-solving, decision-making, routine action; (2) memory, learning, skill; (3) perception, motor behavior; (4) language; (5) motivation, emotion; and (6) imagining, dreaming, daydreaming.
+We draw upon the unified theory of cognition proposed by Allen Newell (1990), a founder of modern AI. According to Newell's theory (1990), all cognitive behavior arises from mechanisms in six major areas: (1) problem-solving, decision-making, routine action; (2) memory, learning, skill; (3) perception, motor behavior; (4) language; (5) motivation, emotion; and (6) imagining, dreaming, daydreaming.
 
-Extending Newell's theory into a parsimonious framework for classifying AI, we synthesize descriptions from the psychology, cognitive science, and computer science literatures to propose **seven functional AI capabilities**. Three of Newell's cognitive areas map directly to single AI capabilities: Language, Decision-Making, and Learning. Perception and Motor Control are treated as two distinct but related capabilities. Engagement (with human users or the environment) represents Newell's motivation/emotion mechanisms, and Creativity (generation of novel content) embodies his imagining/daydreaming processes.
+Extending Newell's theory into a parsimonious framework for classifying AI, we synthesize descriptions from the psychology, cognitive science, and computer science literatures to propose **seven functional AI capabilities**. Three of Newell's cognitive areas map directly to single AI capabilities: Language, Decision-Making, and Learning. In the case of Newell's "perception, motor behavior," it is useful to unpack this group and map it to two distinct AI capabilities: Perception and Motor Control. Engagement (with human users or the environment) represents Newell's motivation/emotion mechanisms, and Creativity (generation of novel content) embodies his imagining/daydreaming processes.
 
 ---
 
