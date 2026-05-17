@@ -58,7 +58,7 @@ Classification proceeds in two steps:
 1. **AI identification**: For each of the 6,265,985 patent applications screened (2007–2026), the LLM is prompted with a yes/no question combined with the patent abstract — e.g.:
    > *"Is the following invention directly related to artificial intelligence? Respond with just YES or NO. Abstract: [patent abstract text]"*
 
-2. **AI type classification**: For each of the 563,383 AI-identified patents, seven separate yes/no queries determine whether it belongs to each functional type, e.g., for Perception:
+2. **AI type classification**: For each of the 541,216 AI-identified patents, seven separate yes/no queries determine whether it belongs to each functional type, e.g., for Perception:
    > *"Is the following invention directly related to artificial intelligence that has perceptual ability? Respond with just YES or NO. [patent abstract text]"*
 
 A patent may be classified into multiple types or none of the seven types.
@@ -86,11 +86,11 @@ In addition to quantitative validation, we manually review numerous patent class
 
 | Variable | Description |
 |---|---|
-| `app_number` | USPTO patent application serial number |
+| `app_number` | USPTO patent application number, 12-digit numeric (YYYY + 8-digit serial, e.g., `200711618987`) |
 | `filing_date` | Application filing date (YYYY-MM-DD) |
-| `pub_number` | Pre-grant publication number (e.g., US-2024004506-A1) |
+| `pub_number` | Pre-grant publication number, 11-digit numeric (YYYY + 7-digit sequence, e.g., `20070104618`) |
 | `pub_date` | Pre-grant publication date (YYYY-MM-DD) |
-| `patent_id` | USPTO patent grant number; empty if not granted as of March 31, 2026 |
+| `patent_id` | USPTO patent grant number, 7–8 digit numeric (e.g., `8877146`); empty if not granted as of March 31, 2026 |
 | `grant_date` | Patent grant date (YYYY-MM-DD); empty if not granted as of March 31, 2026 |
 
 ### AI Classification
@@ -119,13 +119,13 @@ The seven functional type variables correspond to the seven AI capabilities in T
 
 ## Data Notes
 
-- The dataset contains only AI patents (563,383 observations). Non-AI patent applications are excluded.
+- The dataset contains only AI patents (541,216 observations). Non-AI patent applications are excluded.
 - `filing_date` is used as the primary event date; `grant_date` and `patent_id` are non-empty only for applications granted as of March 31, 2026.
 - AI classification is performed at the application level using LLMs applied to patent abstracts.
 - The dataset covers utility patents from the USPTO Bulk Data Storage System (BDSS).
 - A single patent may be assigned to more than one functional type.
 - The `is_ai` indicator is 1 for all observations; the seven functional type variables (`perception`, `motor_control`, `language`, `decision_making`, `learning`, `engagement`, `creativity`) are assigned in Step 2 of the classification pipeline.
-- `app_number` uses the full formatted application number (e.g., `US-202318341516-A`) consistently across all years.
+- `app_number`, `pub_number`, and `patent_id` are plain numeric identifiers with no letter prefixes or suffixes. All years use consistent formats: `app_number` is 12 digits (YYYY + 8-digit serial), `pub_number` is 11 digits (YYYY + 7-digit sequence), and `patent_id` is 7–8 digits.
 
 ---
 
