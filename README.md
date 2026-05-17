@@ -8,11 +8,11 @@ This repository provides the AI patent classification dataset for:
 
 ## Dataset Description
 
-This dataset enables researchers to measure **firm-level AI adoption** using patent-based proxies. By linking patent applications to their assignee firms (via USPTO assignee records or PatentsView), researchers can construct firm-year measures of AI patenting intensity and track the type of AI technology being developed across firms over time.
+This is a **patent-application-level dataset** of AI-related U.S. patents with pre-grant publication dates from **May 2007 to March 2026**. We apply large language models (LLMs) to patent abstracts from the USPTO Bulk Data Storage System (BDSS) to identify AI-related patents and classify them into **seven functional categories**: Perception AI, Motor Control AI, Language AI, Decision-Making AI, Learning AI, Engagement AI, and Creativity AI, based on the type of cognitive task they perform.
 
-We apply large language models (LLMs) to the full text of U.S. patent applications from the USPTO Bulk Data Storage System (BDSS) to identify and classify AI-related patents between **2007 and 2026**. AI patents are assigned to one or more of **seven functional categories**: Perception AI, Motor Control AI, Language AI, Decision-Making AI, Learning AI, Engagement AI, and Creativity AI, based on the type of cognitive task they perform.
+Each observation is a unique AI patent application, identified by its USPTO application number, filing date, pre-grant publication date, grant number and grant date (if granted as of March 31, 2026), and AI functional type classification(s).
 
-This is a **patent-application-level dataset** containing only AI-identified patents. Each observation is a unique AI patent application, identified by its USPTO application number, filing date, pre-grant publication date, grant number and grant date (if granted as of March 31, 2026), and AI functional type classification(s).
+In Chen and Wang (2026), this dataset is used to construct firm-level AI patenting measures as proxies for AI adoption, by linking patent applications to their assignee firms via USPTO assignee records or PatentsView.
 
 ---
 
