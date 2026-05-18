@@ -33,7 +33,7 @@ Extending Newell's theory into a parsimonious framework for classifying AI, we s
 
 **Table 1. A Functional Typology of Artificial Intelligence**
 
-*This table shows a typology of AI based on the cognitive capabilities described above. The first column lists the seven capabilities in our typology. The second column shows a sampling of relevant definitions from the psychology, cognitive science, and computer science literatures that, together with Newell's unified theory of cognition, characterize the seven AI types. The third column shows examples of real-world applications related to each AI type.*
+This table shows a typology of AI based on the cognitive capabilities described above. The first column lists the seven capabilities in our typology. The second column shows a sampling of relevant definitions from the psychology, cognitive science, and computer science literatures that, together with Newell's unified theory of cognition, characterize the seven AI types. The third column shows examples of real-world applications related to each AI type.
 
 | Functional AI Capability | Definitions from Psychology, Cognitive Science, and Computer Science | Examples of AI Applications |
 |---|---|---|
