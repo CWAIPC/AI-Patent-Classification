@@ -51,7 +51,7 @@ Extending Newell's theory into a parsimonious framework for classifying AI, we s
 
 ### LLM-Based Classification
 
-We use the open-source generative AI model **Qwen2.5-14b-Instruct**, developed by Alibaba Cloud and released in September 2024 under an open-source license for broad commercial and research use. The model features 14.8 billion parameters and was trained on approximately 18 trillion tokens (https://huggingface.co/Qwen/Qwen2.5-14B-Instruct). As of October 2024, it was the trending LLM in its size class, outperforming larger proprietary models such as Gemini-1.5-Pro, Claude 3-Opus, and GPT-4 Turbo on engineering benchmarks.
+We use the open-source generative AI model **Qwen2.5-14b-Instruct**, developed by Alibaba Cloud and released in September 2024 under an open-source license for broad commercial and research use. The model features 14.8 billion parameters and was trained on approximately 18 trillion tokens (https://huggingface.co/Qwen/Qwen2.5-14B-Instruct). As of October 2024, it was the leading LLM in its size class, outperforming larger proprietary models such as Gemini-1.5-Pro, Claude 3-Opus, and GPT-4 Turbo on engineering benchmarks.
 
 Classification proceeds in two steps:
 
@@ -65,7 +65,7 @@ A patent may be classified into multiple types or none of the seven types.
 
 ### Validation
 
-We validate the LLM classifications using an **LLM-as-a-judge** approach (Zheng, 2023; Gu, 2025; Li, 2025). A stratified random sample of Qwen2.5-14b-Instruct inferences (500 patent applications per year, 2007-2026) are re-evaluated by four well-known models. For AI type classifications, the sample is drawn from among patents previously identified as AI-related, yielding 70,000 type-level inferences (10,000 patents x 7 types). Each inference is re-prompted with an explanation request, and each judge model is asked to determine whether the response is CORRECT or INCORRECT.
+We validate the LLM classifications using an **LLM-as-a-judge** approach (Zheng, 2023; Gu, 2025; Li, 2025). A stratified random sample of Qwen2.5-14b-Instruct inferences (500 patent applications per year, 2007-2026) are re-evaluated by four well-known commercial models. For AI type classifications, the sample is drawn from among patents previously identified as AI-related, yielding 70,000 type-level inferences (10,000 patents x 7 types). Each inference is re-prompted with an explanation request, and each judge model is asked to determine whether the response is CORRECT or INCORRECT.
 
 **Judge models**:
 
