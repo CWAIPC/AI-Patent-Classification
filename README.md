@@ -162,8 +162,6 @@ Fox, J., Cooper, R., and Glasspool, D. (2013). A canonical theory of dynamic dec
 
 Goertzel, B. (2014). Artificial general intelligence: Concept, state of the art, and future prospects. *Journal of Artificial General Intelligence*, 5(1), 1-48.
 
-Gu, J. et al. (2025). A survey on LLM-as-a-judge. arXiv:2411.15594v5. https://doi.org/10.48550/arXiv.2411.15594
-
 Goertzel, B., and Pennachin, C. (2006). *Artificial General Intelligence*. Springer.
 
 Greeno, J.G., Collins, A.M., and Resnick, L.B. (1996). Cognition and learning. In D.C. Berliner and R.C. Calfee (Eds.), *Handbook of Educational Psychology* (pp. 15-46). Macmillan.
@@ -171,6 +169,8 @@ Greeno, J.G., Collins, A.M., and Resnick, L.B. (1996). Cognition and learning. I
 Griffiths, T.L. (2020). Understanding human intelligence through human limitations. *Trends in Cognitive Sciences*, 24(11), 873-883.
 
 Grush, R. (2004). The emulation theory of representation: Motor control, imagery, and perception. *Behavioral and Brain Sciences*, 27(3), 377-396.
+
+Gu, J. et al. (2025). A survey on LLM-as-a-judge. arXiv:2411.15594v5. https://doi.org/10.48550/arXiv.2411.15594
 
 Korteling, J.E., van de Boer-Visschedijk, G.C., Smets, N.J., and Neerincx, M.A. (2021). Human- versus artificial intelligence. *Frontiers in Artificial Intelligence*, 4, 622364.
 
