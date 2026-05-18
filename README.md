@@ -90,7 +90,7 @@ In addition to quantitative validation, we manually review numerous patent class
 | `filing_date` | Application filing date (YYYY-MM-DD) |
 | `pub_number` | Pre-grant publication number, 11-digit numeric (YYYY + 7-digit sequence, e.g., `20070104618`) |
 | `pub_date` | Pre-grant publication date (YYYY-MM-DD) |
-| `patent_id` | USPTO patent grant number, 7–8 digit numeric (e.g., `8877146`); empty if not granted as of March 31, 2026 |
+| `patent_id` | USPTO patent grant number, 8-digit zero-padded numeric (e.g., `08877146`); empty if not granted as of March 31, 2026 |
 | `grant_date` | Patent grant date (YYYY-MM-DD); empty if not granted as of March 31, 2026 |
 
 ### AI Classification
@@ -125,7 +125,7 @@ The seven functional type variables correspond to the seven AI capabilities in T
 - The dataset covers utility patents from the USPTO Bulk Data Storage System (BDSS).
 - A single patent may be assigned to more than one functional type.
 - The `is_ai` indicator is 1 for all observations; the seven functional type variables (`perception`, `motor_control`, `language`, `decision_making`, `learning`, `engagement`, `creativity`) are assigned in Step 2 of the classification pipeline.
-- `app_number`, `pub_number`, and `patent_id` are plain numeric identifiers with no letter prefixes or suffixes. All years use consistent formats: `app_number` is 12 digits (YYYY + 8-digit serial), `pub_number` is 11 digits (YYYY + 7-digit sequence), and `patent_id` is 7–8 digits.
+- `app_number`, `pub_number`, and `patent_id` are plain numeric identifiers with no letter prefixes or suffixes. All years use consistent formats: `app_number` is 12 digits (YYYY + 8-digit serial), `pub_number` is 11 digits (YYYY + 7-digit sequence), and `patent_id` is 8 digits (zero-padded).
 
 ---
 
