@@ -119,11 +119,10 @@ The seven functional type variables correspond to the seven AI capabilities in T
 
 ## Data Files
 
-Three formats are provided. Each is available as a separate zip file in the `data/` folder of this repository.
+Two formats are provided. Each is available as a separate zip file in the `data/` folder of this repository.
 
 | File | Format | Notes |
 |---|---|---|
-| `ai_patents_2007_2026_csv.zip` | CSV | Standard comma-separated format. When opening in Excel, use **Data > Get Data > From Text/CSV** and set `app_number`, `pub_number`, and `patent_id` to **Text** format to prevent scientific notation display. |
 | `ai_patents_2007_2026_xlsx.zip` | Excel | Identifier columns pre-formatted as text; opens correctly in Excel without any special import steps. |
 | `ai_patents_2007_2026_dta.zip` | Stata | Stata 14+ format. |
 
