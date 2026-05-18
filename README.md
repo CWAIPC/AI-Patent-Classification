@@ -65,7 +65,7 @@ A patent may be classified into multiple types or none of the seven types.
 
 ### Validation
 
-We validate the LLM classifications using an **LLM-as-a-judge** approach (Zheng, 2023; Gu, 2025; Li, 2025). A stratified random sample of Qwen2.5-14b-Instruct inferences (500 patent applications per year, 2007-2026) are re-evaluated by four well-known commercial models. For AI type classifications, the sample is drawn from among patents previously identified as AI-related, yielding 70,000 type-level inferences (10,000 patents x 7 types). Each inference is re-prompted with an explanation request, and each judge model is asked to determine whether the response is CORRECT or INCORRECT.
+We validate the LLM classifications using an **LLM-as-a-judge** approach (Zheng, 2023; Gu, 2025; Li, 2025). A stratified random sample of Qwen2.5-14b-Instruct inferences (500 patent applications per year, 2007-2026) are evaluated for correctness by four well-known commercial models. For AI type classifications, the sample is drawn from among patents previously identified as AI-related, yielding 70,000 type-level inferences (10,000 patents x 7 types). Each inference is re-prompted with an explanation request, and each judge model is asked to determine whether the response is CORRECT or INCORRECT.
 
 **Judge models**:
 
