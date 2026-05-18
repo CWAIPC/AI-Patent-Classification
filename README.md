@@ -65,7 +65,7 @@ A patent may be classified into multiple types or none of the seven types.
 
 ### Validation
 
-We validate the LLM classifications using an **LLM-as-a-judge** approach (Zheng, 2023; Gu, 2025; Li, 2025). A stratified random sample of Qwen2.5-14b-Instruct inferences (500 patent applications per year, 2007-2026) are re-evaluated by four frontier models. For AI type classifications, the sample is drawn from among patents previously identified as AI-related, yielding 70,000 type-level inferences (10,000 patents x 7 types). Each inference is re-prompted with an explanation request, and each judge model is asked to determine whether the response is CORRECT or INCORRECT.
+We validate the LLM classifications using an **LLM-as-a-judge** approach (Zheng, 2023; Gu, 2025; Li, 2025). A stratified random sample of Qwen2.5-14b-Instruct inferences (500 patent applications per year, 2007-2026) are re-evaluated by four well-known models. For AI type classifications, the sample is drawn from among patents previously identified as AI-related, yielding 70,000 type-level inferences (10,000 patents x 7 types). Each inference is re-prompted with an explanation request, and each judge model is asked to determine whether the response is CORRECT or INCORRECT.
 
 **Judge models**:
 
@@ -76,7 +76,7 @@ We validate the LLM classifications using an **LLM-as-a-judge** approach (Zheng,
 | GPT 4.1 | OpenAI |
 | DeepSeek R1 0528 | DeepSeek |
 
-In addition to quantitative validation, we manually review numerous patent classifications and explanations from Qwen2.5-14b-Instruct. These reviews confirm that the model can differentiate fine shades of meaning in patent abstracts. For example, correctly identifying perception-based AI in a patent that does not use the term "perception" explicitly, and correctly excluding a patent involving automated alerts from the engagement category because it does not involve AI-driven conversational interaction with users. Illustrative examples for each AI type and more detailed validation performance are provided in the Internet Appendix of Chen and Wang (2026).
+In addition to quantitative validation, we manually review numerous patent classifications and explanations from Qwen2.5-14b-Instruct. These reviews confirm that the model can differentiate fine shades of meaning in patent abstracts. For example, the model can correctly identifying perception-based AI in a patent that does not use the term "perception" explicitly. The model can correctly excluding a patent involving automated alerts from the engagement category because it does not involve AI-driven conversational interaction with users. Illustrative examples for each AI type and more detailed validation performance are provided in the Internet Appendix of Chen and Wang (2026).
 
 ---
 
