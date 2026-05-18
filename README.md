@@ -76,7 +76,7 @@ We validate the LLM classifications using an **LLM-as-a-judge** approach (Zheng,
 | GPT 4.1 | OpenAI |
 | DeepSeek R1 0528 | DeepSeek |
 
-In addition to quantitative validation, we manually review numerous patent classifications and explanations from Qwen2.5-14b-Instruct. These reviews confirm that the model can differentiate fine shades of meaning in patent abstracts. For example, the model can correctly identify perception-based AI in a patent that does not use the term "perception" explicitly. The model can correctly exclude a patent involving automated alerts from the engagement category because it does not involve AI-driven conversational interaction with users. Illustrative examples for each AI type and more detailed validation performance are provided in the Internet Appendix of Chen and Wang (2026).
+In addition to quantitative validation, we manually review numerous patent classifications and explanations from Qwen2.5-14b-Instruct. These reviews confirm that the model can differentiate fine shades of meaning in patent abstracts. For example, the model can correctly identify perception-based AI in a patent that does not use the term "perception" explicitly. The model can correctly exclude a patent involving automated alerts from the engagement category because it does not involve AI-driven conversational interaction with users. Illustrative examples for each AI type and more detailed validation results are provided in the Internet Appendix of Chen and Wang (2026).
 
 ---
 
