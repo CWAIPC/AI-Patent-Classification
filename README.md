@@ -3,7 +3,7 @@
 This repository provides a dataset that identifies and classifies AI patent filings from among the universe of USPTO utility patent applications, May 2007-March 2026.
 
 The dataset is used in the following paper:
-> Chen, M.A. and Wang, J. (2026). *Displacement Versus Augmentation: The Effects of AI on Employment Dynamics and Firm Value*. Working paper. Available at SSRN: https://ssrn.com/abstract=5246388
+> Chen, M.A. and Wang, J. (2026). *Displacement Versus Augmentation: The Effects of AI on Employment Dynamics and Firm Value*. Working paper. Available at SSRN: [https://ssrn.com/abstract=5246388](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5246388)
 
 ---
 
